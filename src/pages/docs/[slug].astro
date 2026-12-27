@@ -1,0 +1,88 @@
+---
+import type { GetStaticPaths } from 'astro';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Callout from '../../components/Callout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import ExternalMark from '../../components/ExternalMark.astro';
+import PrevNext from '../../components/PrevNext.astro';
+import RefTable from '../../components/RefTable.astro';
+import { DOCS, type DocArticle } from '../../data/docs';
+import { ROUTES, withBase } from '../../lib/site';
+
+export const getStaticPaths = (() =>
+  DOCS.map((article, index) => ({ params: { slug: article.slug }, props: { article, index } }))
+) satisfies GetStaticPaths;
+
+interface Props {
+  article: DocArticle;
+  index: number;
+}
+
+const { article, index } = Astro.props;
+const prevArticle = DOCS[index - 1];
+const nextArticle = DOCS[index + 1];
+const prev = prevArticle ? { label: prevArticle.title, href: ROUTES[prevArticle.slug] }
+  : { label: '手册总览', href: ROUTES.docs };
+const next = nextArticle ? { label: nextArticle.title, href: ROUTES[nextArticle.slug] }
+  : { label: '更新日志', href: ROUTES.releases };
+---
+<DocsLayout title={article.title} description={article.intro} current={article.slug}>
+  <header slot="intro" class="docs-article__intro">
+    <nav class="page-breadcrumb" aria-label="面包屑">
+      <a href={withBase(ROUTES.docs)}>使用手册</a>
+      <span aria-hidden="true">›</span>
+      <span>{article.group}</span>
+    </nav>
+    <h1>{article.title}</h1>
+    <p>{article.intro}</p>
+  </header>
+  <details slot="compact-toc" class="docs-disclosure docs-disclosure--toc">
+    <summary>本页内容</summary>
+    <nav aria-label="本页内容">
+      <ul class="docs-toc__list">
+        {article.sections.map(({ id, title }, i) => (
+          <li><a data-doc-toc href={`#${id}`} aria-current={i === 0 ? 'location' : undefined}>{title}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </details>
+  <article class="docs-article">
+    {article.sections.map(({ id, title, blocks }) => (
+      <section class="docs-article__section" aria-labelledby={id}>
+        <h2 id={id}>{title}</h2>
+        {blocks.map((item) => {
+          switch (item.type) {
+            case 'paragraph': return <p>{item.text}</p>;
+            case 'code': return (
+              <div class:list={[item.tone && `docs-code--${item.tone}`]}>
+                <CodeBlock label={item.label} code={item.code} copyable={item.copyable} />
+              </div>
+            );
+            case 'callout': return <Callout title={item.title}><p>{item.text}</p></Callout>;
+            case 'table': return <RefTable rows={item.rows} />;
+          }
+        })}
+      </section>
+    ))}
+    <a class="docs-source docs-source--end" href={article.source} target="_blank" rel="noopener noreferrer">
+      在 GitHub 阅读 <ExternalMark />
+    </a>
+    <PrevNext {prev} {next} />
+  </article>
+  <aside slot="aside" class="docs-toc">
+    <nav aria-label="本页内容">
+      <p class="docs-toc__title">本页内容</p>
+      <ul class="docs-toc__list">
+        {article.sections.map(({ id, title }, i) => (
+          <li><a data-doc-toc href={`#${id}`} aria-current={i === 0 ? 'location' : undefined}>{title}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="docs-source docs-source--aside" href={article.source} target="_blank" rel="noopener noreferrer">
+      在 GitHub 阅读 <ExternalMark />
+    </a>
+  </aside>
+</DocsLayout>
+<script>
+  import '../../scripts/docs-toc';
+</script>

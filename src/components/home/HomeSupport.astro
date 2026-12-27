@@ -1,0 +1,33 @@
+---
+import SvgAsset from '../SvgAsset.astro';
+import { LINKS, withBase } from '../../lib/site';
+
+const channels = [
+  { text: '爱发电', image: 'afdian', href: LINKS.afdian },
+  { text: 'Ko-fi', image: 'kofi', href: LINKS.kofi },
+];
+---
+<section class="site-container home-support" aria-labelledby="home-support-title">
+  <figure class="home-support__art" aria-hidden="true">
+    <SvgAsset name="heart-keycap-day" class="theme-art--light" />
+    <SvgAsset name="heart-keycap-night" class="theme-art--dark" />
+  </figure>
+  <div class="home-support__copy">
+    <h2 id="home-support-title">支持 Codey</h2>
+    <p>赞助让我有更多时间维护 Codey。</p>
+    <p>也欢迎在 GitHub 反馈问题或贡献代码。</p>
+    <div class="home-support__actions">
+      <button class="action-button home-support__wechat" type="button" data-support-open>
+        <SvgAsset name="icons/wechat" /> 微信赞赏
+      </button>
+      {channels.map(({ text, image, href }) => (
+        <a class="home-support__channel" href={href} target="_blank" rel="noopener noreferrer">
+          <img src={withBase(`/brand/${image}.png`)} alt="" loading="lazy" />
+          {text}
+          <SvgAsset name="icons/external" class="external-mark" />
+          <span class="sr-only">（在新窗口打开）</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+interface Props {
+  command: string;
+  task?: string;
+  lines: readonly { lead: string; text: string }[];
+  status: string;
+  fallback?: 'plan' | 'review';
+}
+
+const { command, task, lines, status, fallback } = Astro.props;
+---
+<div class="deck-terminal__sample" data-terminal-fallback={fallback}>
+  <p class="deck-terminal__prompt"><code>{`> ${command}`}</code>{task && <span>{task}</span>}</p>
+  <samp class="deck-terminal__output">
+    {lines.map(({ lead, text }) => (
+      <span class="deck-terminal__line"><span class="deck-terminal__lead">{lead}</span><span>{text}</span></span>
+    ))}
+  </samp>
+  <p class="deck-terminal__status">
+    <samp>{status}</samp><span class="pixel-cursor" aria-hidden="true"></span>
+  </p>
+</div>

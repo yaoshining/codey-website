@@ -1,0 +1,42 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PixelLcdScene from '../../components/PixelLcdScene.astro';
+import SvgAsset from '../../components/SvgAsset.astro';
+import { DOC_GROUPS, DOCS } from '../../data/docs';
+import { ROUTES, withBase } from '../../lib/site';
+
+const description = '从第一条命令开始，或按你当前要做的事查找。';
+---
+<DocsLayout title="使用手册" {description} current="docs" index>
+  <header slot="intro" class="docs-index__intro">
+    <h1>使用手册</h1>
+    <p>{description}</p>
+    <div class="page-actions">
+      <a class="action-button" href={withBase(ROUTES.install)}>
+        <SvgAsset name="icons/download" width="20" height="20" />
+        安装 Codey
+      </a>
+      <a class="page-action-link" href={withBase(ROUTES.start)}>快速上手 <span class="link-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </header>
+  <PixelLcdScene variant="docs" />
+  <div class="docs-index__groups">
+    {DOC_GROUPS.map((group) => (
+      <section class="docs-index__group">
+        <h2>{group}</h2>
+        <ul>
+          {DOCS.filter((doc) => doc.group === group).map((doc) => (
+            <li>
+              <a class="docs-index__entry" href={withBase(ROUTES[doc.slug])}>
+                <SvgAsset name={`icons/${doc.icon}`} class="docs-index__icon" width="32" height="32" />
+                <span class="docs-index__title">{doc.title}</span>
+                <span class="docs-index__summary">{doc.summary}</span>
+                <span class="docs-index__arrow link-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</DocsLayout>

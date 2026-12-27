@@ -1,0 +1,62 @@
+---
+import { ASSETS, LINKS, NAV, NARROW_NAV, ROUTES, withBase, type ActiveNav } from '../lib/site';
+import ExternalMark from './ExternalMark.astro';
+import PixelHeart from './PixelHeart.astro';
+import SvgAsset from './SvgAsset.astro';
+
+interface Props {
+  activeNav?: ActiveNav;
+  isHome?: boolean;
+}
+
+const { activeNav = 'none', isHome = false } = Astro.props;
+const isCurrent = (href: string) => Astro.url.pathname.replace(/\/$/, '') === withBase(href).replace(/\/$/, '');
+---
+<header class:list={['site-header', { 'site-header--home': isHome }]}>
+  <div class="site-container site-header__inner">
+    <a class="site-header__brand" href={withBase(ROUTES.home)} aria-label="Codey 首页">
+      <img class="site-header__mark" src={withBase(ASSETS.mark)} alt="" width="40" height="40" />
+      {!isHome && <SvgAsset name="wordmark-pixel" class="site-header__wordmark" width="90" height="26" />}
+    </a>
+
+    <nav class="site-header__links" aria-label="主导航">
+      {NAV.map(({ href, id, label }) => (
+        <a class="site-header__link" href={withBase(href)} aria-current={activeNav === id ? (isCurrent(href) ? 'page' : 'location') : undefined}>{label}</a>
+      ))}
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__support" href={withBase(ASSETS.wechat)} data-support-open aria-label="赞助项目">
+        <PixelHeart />
+        <span class="site-header__action-text">赞助项目</span>
+      </a>
+      <a class="site-header__github" href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub（在新窗口打开）">
+        <SvgAsset name="icons/github" class="site-header__github-icon" />
+        <span class="site-header__action-text">GitHub</span>
+        <span class="site-header__action-text"><ExternalMark /></span>
+      </a>
+    </div>
+
+    <span class="site-header__separator" aria-hidden="true"></span>
+    <button class="theme-switch" type="button" role="switch" aria-label="深色主题" aria-checked="false" data-theme-toggle>
+      <span class="theme-switch__track" aria-hidden="true">
+        <span class="theme-switch__thumb"></span>
+        <SvgAsset name="icons/sun" class="theme-switch__sun" />
+        <SvgAsset name="icons/moon" class="theme-switch__moon" />
+      </span>
+    </button>
+
+    <details class="narrow-nav" data-nav-menu>
+      <summary class="narrow-nav__trigger" aria-label="菜单" aria-controls="narrow-navigation">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </summary>
+      <nav id="narrow-navigation" class="narrow-nav__panel" aria-label="主导航">
+        {NARROW_NAV.map(({ href, id, label }) => (
+          <a href={withBase(href)} aria-current={isCurrent(href) ? 'page' : activeNav === id ? 'location' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,55 @@
+---
+import SvgAsset from '../SvgAsset.astro';
+import { ROUTES, withBase } from '../../lib/site';
+
+const steps = [
+  { command: '/plan', title: '先找出出错的那一步。', text: '请求超时后，服务端可能已经创建了订单。先让 Codey 只读检查重试逻辑。' },
+  { command: '/worktree', title: '在新分支试改。', text: '把对话带到新工作树。每次重试都用原来的订单 ID，原目录里的改动留在原处。' },
+  { command: '/review', title: '提交前再看一次。', text: '让 Codey 检查差异，看看哪些路径仍可能生成新键。用超时测试验证结果。' },
+];
+
+const diff = [
+  { line: 40, text: 'async function submit(order) {' },
+  { line: 41, text: '  await retry(() => post({' },
+  { line: 42, text: '-   key: randomUUID(),', kind: 'del' },
+  { line: 42, text: '+   key: order.id,', kind: 'add' },
+  { line: 43, text: '    items: order.items,' },
+  { line: 44, text: '  }))' },
+  { line: 45, text: '}' },
+];
+---
+<section class="site-container home-workflow" aria-labelledby="home-workflow-title">
+  <header class="home-workflow__heading">
+    <p class="home-kicker">01 <span aria-hidden="true">/</span> 工作流示例</p>
+    <h2 id="home-workflow-title">怎样避免重复下单？</h2>
+  </header>
+  <figure class="home-diff" aria-label="订单重试代码差异示例" data-ui>
+    <figcaption class="home-diff__bar">
+      <code>orders.ts</code>
+      <code class="home-diff__tally"><span>+1</span> <span>−1</span></code>
+    </figcaption>
+    <div class="home-diff__body">
+      {diff.map(({ line, text, kind }) => (
+        <div class:list={['home-diff__row', kind && `home-diff__row--${kind}`]}>
+          <span class="home-diff__number" aria-hidden="true">{line}</span><code>{text}</code>
+        </div>
+      ))}
+    </div>
+    <div class="home-diff__branch">
+      <SvgAsset name="icons/branch" />
+      <code>storefront  /  codey/fix-retry</code>
+    </div>
+  </figure>
+  <ol class="home-workflow__steps" role="list">
+    {steps.map(({ command, title, text }) => (
+      <li>
+        <code>{command}</code>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
+  </ol>
+  <a class="home-arrow-link home-workflow__link" href={withBase(ROUTES.plan)}>
+    了解计划与执行 <span class="link-arrow" aria-hidden="true">→</span>
+  </a>
+</section>

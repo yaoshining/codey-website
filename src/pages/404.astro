@@ -1,0 +1,28 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ExternalMark from '../components/ExternalMark.astro';
+import PixelLcdScene from '../components/PixelLcdScene.astro';
+import SvgAsset from '../components/SvgAsset.astro';
+import { LINKS, ROUTES, withBase } from '../lib/site';
+import '../styles/pages.css';
+
+const description = '地址可能有误，或者页面已经移走。你可以回到首页，也可以从手册里查找命令。';
+---
+<SiteLayout title="未找到页面 · 404" {description} noIndex={true}>
+  <div class="notfound site-container">
+    <div class="notfound__message">
+      <div class="notfound__error" aria-hidden="true">
+        <SvgAsset name="error-404" width="272" height="112" />
+        <span class="notfound__cursor pixel-cursor"></span>
+      </div>
+      <h1>找不到这个页面。</h1>
+      <p>{description}</p>
+      <div class="page-actions">
+        <a class="action-button" href={withBase(ROUTES.home)}><span aria-hidden="true">←</span> 返回首页</a>
+        <a class="page-action-link" href={withBase(ROUTES.docs)}>使用手册 <span class="link-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <PixelLcdScene variant="notfound" class="notfound__scene" />
+    <a class="notfound__report page-text-link" href={LINKS.issues} target="_blank" rel="noopener noreferrer">报告失效链接 <ExternalMark /></a>
+  </div>
+</SiteLayout>

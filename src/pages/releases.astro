@@ -1,0 +1,78 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ExternalMark from '../components/ExternalMark.astro';
+import RefTable from '../components/RefTable.astro';
+import SvgAsset from '../components/SvgAsset.astro';
+import { LINKS, PI_VERSION, ROUTES, VERSION, withBase } from '../lib/site';
+import '../styles/pages.css';
+
+const description = '这里记录每次正式发布带来的变化。';
+const platforms = [
+  { term: 'macOS', desc: 'arm64 与 x64', mono: true },
+  { term: 'Linux', desc: 'arm64 与 x64', mono: true },
+  { term: 'Windows', desc: '原生 x64，无需 WSL。', mono: true },
+];
+---
+<SiteLayout title="更新日志" {description} activeNav="releases">
+  <div class="releases site-container">
+    <header class="releases__intro">
+      <nav class="page-breadcrumb" aria-label="面包屑">
+        <a href={withBase(ROUTES.home)}>Codey</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">更新日志</span>
+      </nav>
+      <h1>更新日志</h1>
+      <p>{description}</p>
+    </header>
+
+    <article class="release">
+      <header class="release__version">
+        <h2 class="sr-only">Codey {VERSION}</h2>
+        <SvgAsset name="version-010" class="release__art" width="253" height="77" />
+        <p class="release__status"><span class="release__status-dot" aria-hidden="true"></span>首次正式发布 <span class="release__pi">Pi {PI_VERSION}</span></p>
+        <a class="page-text-link" href={LINKS.release} target="_blank" rel="noopener noreferrer">GitHub 发布包 <ExternalMark /></a>
+      </header>
+      <div class="release__details">
+        <section>
+          <h2>独立安装与配置</h2>
+          <p>Codey 有自己的命令行入口、模型服务商设置、会话和项目信任记录。安装后仍可照常使用 Pi。</p>
+          <p>项目配置优先读取 .codey/，这个目录不存在时才回退到 .pi/。两个目录不会自动合并。</p>
+        </section>
+        <section>
+          <h2>规划、执行与审查</h2>
+          <p>用 /plan 只读探索项目。需要你做决定时，Codey 可以在当前对话里提出结构化问题。执行过程中可以查看任务清单。</p>
+          <p>用 /worktree 在新分支继续对话，或用 /review 审查当前工作区、分支与单次提交。</p>
+        </section>
+        <section>
+          <h2>模型与工具</h2>
+          <p>通过 /provider 配置自定义网关和发现模型，用 /model 切换当前会话的模型。部分模型支持调整推理与速度档位。</p>
+          <p>在普通终端通过 /mcp 管理服务及 OAuth 授权。Y3 可以使用原生 Codey 提供方，T3 的 Pi 兼容入口为 codey-t3。</p>
+        </section>
+        <section>
+          <h2>平台与权限</h2>
+          <p>预构建包包含锁定的生产依赖和模型元数据。安装器会核对 SHA-256 并检查安装结果，不用拉取源码或运行 npm install。</p>
+          <p>macOS 的 Strict Bot ACP v3 支持分级权限，访问范围仍受获准的工作区和工具限制。更大的 Skill 文件上限为 128 KiB，需要<span class="release__keep-together">客户端配套支持。</span></p>
+        </section>
+        <section class="release__requirements">
+          <h2>安装要求</h2>
+          <p>所有平台都需要 Node.js 22.19 或更新版本。</p>
+          <RefTable rows={platforms} />
+          <aside class="callout page-note">Linux 和 Windows 支持普通 Codey 会话。基于 Seatbelt 的 Strict Bot 仅在 macOS 上可用。</aside>
+          <div class="page-actions">
+            <a class="action-button" href={withBase(ROUTES.install)}>
+              <SvgAsset name="icons/download" width="20" height="20" /> 安装 Codey {VERSION}
+            </a>
+            <a class="page-action-link" href={withBase(ROUTES.start)}>快速上手 <span class="link-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </section>
+        <div class="release__archive">
+          <a class="page-text-link" href={LINKS.releases} target="_blank" rel="noopener noreferrer">在 GitHub 查看全部版本 <ExternalMark /></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</SiteLayout>
+
+<style>
+  .release__keep-together { white-space: nowrap; }
+</style>

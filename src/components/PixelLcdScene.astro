@@ -1,0 +1,20 @@
+---
+import { withBase } from '../lib/site';
+import PixelLcdMotion from './PixelLcdMotion.astro';
+
+interface Props {
+  variant?: 'start' | 'docs' | 'notfound';
+  class?: string;
+}
+
+const { variant = 'start', class: className } = Astro.props;
+---
+<figure class:list={['pixel-lcd', `pixel-lcd--${variant}`, className]} aria-hidden="true">
+  <div class="pixel-lcd__scene">
+    <img class="pixel-lcd__art theme-art--light" src={withBase('/assets/lcd-day.png')} width="308" height="137" alt="" loading="lazy" />
+    <img class="pixel-lcd__art theme-art--dark" src={withBase('/assets/lcd-night.png')} width="308" height="137" alt="" loading="lazy" />
+    <svg class="pixel-lcd__animation" viewBox="0 0 308 137" width="308" height="137" aria-hidden="true">
+      <PixelLcdMotion />
+    </svg>
+  </div>
+</figure>

@@ -1,0 +1,12 @@
+---
+import PixelLcdScene from '../PixelLcdScene.astro';
+import HomeActions from './HomeActions.astro';
+---
+<section class="site-container home-start" aria-labelledby="home-start-title">
+  <PixelLcdScene variant="start" class="home-start__scene" />
+  <div class="home-start__copy">
+    <h2 id="home-start-title">从项目目录开始。</h2>
+    <p>安装 Codey，进入项目文件夹，在终端里<span class="home-start__command">输入 <code>codey</code>。</span></p>
+    <HomeActions />
+  </div>
+</section>

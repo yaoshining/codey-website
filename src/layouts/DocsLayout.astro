@@ -1,0 +1,57 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import { DOC_NAV } from '../data/docs';
+import { withBase } from '../lib/site';
+import '../styles/pages.css';
+import '../styles/docs.css';
+
+interface Props {
+  title: string;
+  description: string;
+  current: string;
+  index?: boolean;
+}
+
+const { title, description, current, index = false } = Astro.props;
+---
+<SiteLayout {title} {description} activeNav="docs">
+  <div class:list={['docs-layout', 'site-container', index ? 'docs-layout--index' : 'docs-layout--article']}>
+    <aside class="docs-sidebar">
+      <nav aria-label="手册目录">
+        {DOC_NAV.map(({ title: group, links }) => (
+          <div class="docs-sidebar__group">
+            <p class="docs-sidebar__label">{group}</p>
+            <ul>
+              {links.map(({ id, href, label }) => (
+                <li><a href={withBase(href)} aria-current={id === current ? 'page' : undefined}>{label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </aside>
+    <div class="docs-main">
+      <slot name="intro" />
+      <div class="docs-compact-nav">
+        <details class="docs-disclosure docs-disclosure--sidebar">
+          <summary>手册目录</summary>
+          <nav aria-label="手册目录">
+            {DOC_NAV.map(({ title: group, links }) => (
+              <div class="docs-sidebar__group">
+                <p class="docs-sidebar__label">{group}</p>
+                <ul>
+                  {links.map(({ id, href, label }) => (
+                    <li><a href={withBase(href)} aria-current={id === current ? 'page' : undefined}>{label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </details>
+        <slot name="compact-toc" />
+      </div>
+      <slot />
+    </div>
+    <slot name="aside" />
+  </div>
+</SiteLayout>

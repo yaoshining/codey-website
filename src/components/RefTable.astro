@@ -1,0 +1,15 @@
+---
+interface Props {
+  rows: Array<{ term: string; desc: string; mono?: boolean }>;
+}
+
+const { rows } = Astro.props;
+---
+<dl class="ref-table">
+  {rows.map(({ term, desc, mono }) => (
+    <div class="ref-table__row">
+      <dt>{mono ? <code>{term}</code> : term}</dt>
+      <dd>{desc}</dd>
+    </div>
+  ))}
+</dl>

@@ -1,0 +1,13 @@
+---
+import SvgAsset from '../SvgAsset.astro';
+import { ROUTES, VERSION, withBase } from '../../lib/site';
+---
+<div class="home-actions">
+  <a class="action-button home-install" href={withBase(ROUTES.install)}>
+    <SvgAsset name="icons/download" />
+    安装 Codey {VERSION}
+  </a>
+  <a class="home-arrow-link" href={withBase(ROUTES.start)}>
+    快速上手 <span class="link-arrow" aria-hidden="true">→</span>
+  </a>
+</div>

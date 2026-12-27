@@ -1,0 +1,55 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Callout from '../components/Callout.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import PrevNext from '../components/PrevNext.astro';
+import SvgAsset from '../components/SvgAsset.astro';
+import { ROUTES, withBase } from '../lib/site';
+import '../styles/pages.css';
+
+const description = '用你手边的项目试一次。先让 Codey 找到测试入口，确认计划后再决定要不要改代码。';
+---
+<SiteLayout title="第一次使用 Codey" {description}>
+  <div class="guide guide--start site-container">
+    <header class="guide__intro">
+      <nav class="page-breadcrumb" aria-label="面包屑">
+        <a href={withBase(ROUTES.home)}>Codey</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">快速上手</span>
+      </nav>
+      <h1>第一次使用 Codey</h1>
+      <p class="guide__lede">{description}</p>
+      <SvgAsset name="start-terminal" class="guide__art guide__art--terminal" width="160" height="120" />
+    </header>
+
+    <section class="guide__section guide__section--warm">
+      <h2><span class="guide__step" aria-hidden="true">01</span>打开项目</h2>
+      <p>先完成安装。在终端里切换到项目根目录，输入下面的命令。首次打开项目时，先确认来源，再决定是否信任项目配置。</p>
+      <CodeBlock label="Terminal" code="codey" />
+    </section>
+    <section class="guide__section guide__section--warm">
+      <h2><span class="guide__step" aria-hidden="true">02</span>登录并选择模型</h2>
+      <p>在 Codey 的输入框里输入 /login，从菜单选择服务商，按提示完成登录。再输入 /model，选一个当前账户可用的模型。</p>
+      <CodeBlock label="Codey" code={'/login\n/model'} copyable={false} />
+      <a class="page-text-link" href={withBase(ROUTES.providers)}>使用自定义模型网关 <span class="link-arrow" aria-hidden="true">→</span></a>
+    </section>
+    <section class="guide__section guide__section--warm">
+      <h2><span class="guide__step" aria-hidden="true">03</span>先问一个只读问题</h2>
+      <p>把下面这行发给 Codey。看到底栏的 Plan · read-only，就可以继续追问。</p>
+      <CodeBlock label="Codey" code="/plan 这个项目从哪里启动测试？请找出入口，给我一份验证方案。" />
+      <Callout title="只读模式会做什么？"><p>Codey 可以在工作区列出目录和读取小型文本文件。它不会运行 shell 或修改文件。读到的内容会发给你选的模型。</p></Callout>
+    </section>
+    <section class="guide__section">
+      <h2><span class="guide__step" aria-hidden="true">04</span>确认后再开始</h2>
+      <p>如果方案合适，输入 /plan execute 并确认切换。然后另发一句明确的请求，例如「按刚才的方案运行第一项测试，报告结果」。</p>
+      <CodeBlock label="Codey" code="/plan execute" />
+      <p class="page-note">确认切换只恢复之前的工具权限，<strong>不会自动执行</strong>计划。</p>
+    </section>
+    <section class="guide__section guide__section--ruled">
+      <h2>下次从这里继续</h2>
+      <p>在普通会话里用 /quit 退出。回到终端后，使用下方命令选择已保存的会话。</p>
+      <CodeBlock label="Terminal" code="codey --resume" />
+    </section>
+    <PrevNext prev={{ label: '安装 Codey', href: ROUTES.install }} next={{ label: '使用手册', href: ROUTES.docs }} />
+  </div>
+</SiteLayout>

@@ -1,0 +1,119 @@
+---
+import SvgAsset from '../SvgAsset.astro';
+import PixelLcdMotion from '../PixelLcdMotion.astro';
+import HomeActions from './HomeActions.astro';
+import DeckTerminalSample from './DeckTerminalSample.astro';
+import { withBase } from '../../lib/site';
+
+const deckAsset = (file: string) => withBase(`/assets/deck/${file}.webp`);
+
+const plan = {
+  id: 'plan', command: '/plan', label: '/plan 预览只读规划', task: '超时重试，怎么避免重复下单？',
+  lines: [{ lead: '1.', text: '重试时复用同一个幂等键。' }, { lead: '2.', text: '模拟超时，确认只生成一笔订单。' }],
+  status: 'Plan · read-only',
+  patch: [51.5938, 34.4, 17.125, 26.65],
+  hit: [53.596, 35.712, 13.392, 20.953],
+  polygon: '36.015,0 97.156,25.733 100,45.009 66.828,100 0,71.872 0,53.793',
+} as const;
+const review = {
+  id: 'review', command: '/review', label: '/review 预览代码审查',
+  lines: [{ lead: 'P1', text: 'orders.ts:42' }, { lead: '↳', text: '重试时生成了新键，可能重复下单。' }],
+  status: 'Review · read-only',
+  patch: [61.0938, 40.65, 17.15625, 26.65],
+  hit: [63.117, 41.982, 13.392, 20.953],
+  polygon: '36.016,0 97.156,25.734 100,45.01 66.829,100 0,71.873 0,53.794',
+} as const;
+const commands = [
+  plan,
+  review,
+  {
+    id: 'model', command: '/model', label: '/model 预览模型选择',
+    lines: [{ lead: '›', text: 'LiteLLM/coding-assistant' }, { lead: '', text: 'LiteLLM/code-reviewer' }],
+    status: '选择当前会话的模型',
+    patch: [46.7813, 46.85, 17.15625, 26.65],
+    hit: [48.799, 48.155, 13.392, 20.954],
+    polygon: review.polygon,
+  },
+  {
+    id: 'tree', command: '/worktree', label: '/worktree 预览工作树',
+    lines: [{ lead: '›', text: '对话已复制到新工作树。' }, { lead: '↳', text: '未提交的改动留在原目录。' }],
+    status: 'Worktrees',
+    patch: [56.3125, 53.1, 17.125, 26.65],
+    hit: [58.32, 54.425, 13.392, 20.953],
+    polygon: '36.016,0 97.156,25.733 100,45.009 66.828,100 0,71.872 0,53.793',
+  },
+];
+const lcd = '18.32,0 100,53.1 81.68,100 0,46.9';
+const logo = '52.891,0 97.906,16.146 100,28.239 49.203,100 0,82.353 0,71.01';
+const rect = ([x, y, w, h]: readonly number[]) => `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+const clip = (points: string) => `clip-path:polygon(${points.split(' ').map(point => point.split(',').map(value => value + '%').join(' ')).join(',')})`;
+const hitStyle = (bounds: readonly number[], points: string) => `${rect(bounds)};${clip(points)}`;
+---
+<section class="pixel-deck" aria-labelledby="deck-title" data-pixel-deck>
+  <div class="pixel-deck__intro">
+    <h1 class="pixel-deck__wordmark" id="deck-title" aria-label="Codey">
+      <SvgAsset name="wordmark-pixel" class="pixel-deck__pixel-wordmark" />
+      <SvgAsset name="wordmark-bold" class="pixel-deck__bold-wordmark" />
+    </h1>
+    <p class="pixel-deck__summary">基于 Pi 的终端编程 Agent。</p>
+    <p class="pixel-deck__detail">先看计划，再改代码。模型和工具由你选。</p>
+    <HomeActions />
+  </div>
+  <div class="pixel-deck__keyboard" role="group" aria-label="像素键台">
+    {(['day', 'night'] as const).map(scene => (
+      <div class:list={['pixel-deck__scene', `pixel-deck__scene--${scene}`]} aria-hidden="true">
+        <picture>
+          <source media="(max-width: 680px)" srcset={deckAsset(`mobile-${scene}`)} />
+          <img class="pixel-deck__base" src={deckAsset(scene)} width="3200" height="2000"
+            fetchpriority={scene === 'day' ? 'high' : 'auto'} alt="" draggable="false" />
+        </picture>
+        {commands.map(({ id, patch }) => (
+          <img class="pixel-deck__patch" data-patch={id} src={deckAsset(`${scene}-${id}`)}
+            style={rect(patch)} alt="" draggable="false" />
+        ))}
+      </div>
+    ))}
+    <svg class="pixel-deck__lcd-motion" viewBox="0 0 3200 2000" aria-hidden="true" focusable="false">
+      <g transform="matrix(2.869 1.181 -1.447 2.345 2098.5 402.7)"><PixelLcdMotion /></g>
+    </svg>
+    <button class="pixel-deck__key pixel-deck__key--lcd" type="button" data-deck-wordmark
+      aria-label="像素字标" title="切换像素 / 粗体字标" aria-pressed="true" aria-controls="deck-title"
+      style={hitStyle([59.385, 20.135, 33.803, 34.247], lcd)}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points={lcd} /></svg>
+    </button>
+    {commands.map(({ id, label, hit, polygon }) => (
+      <button class="pixel-deck__key" type="button" data-deck-key={id}
+        aria-label={label} aria-pressed={id === 'plan' ? 'true' : 'false'} aria-controls="deck-terminal"
+        style={hitStyle(hit, polygon)}>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points={polygon} /></svg>
+      </button>
+    ))}
+    <button class="pixel-deck__key" type="button" data-theme-pressed aria-label="橙色键切换昼夜" aria-pressed="false"
+      style={hitStyle([67.841, 48.252, 18.189, 33.397], logo)}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points={logo} /></svg>
+    </button>
+  </div>
+  <div class="deck-terminal" id="deck-terminal" role="region" aria-label="终端示例" data-ui>
+    <img class="deck-terminal__terrain" src={deckAsset('amber')} width="404" height="654" alt="" />
+    <div class="deck-terminal__bar">
+      <span class="deck-terminal__lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>codey · ~/storefront</span>
+      <span class="deck-terminal__example">示例</span>
+    </div>
+    <div class="deck-terminal__live" data-deck-live aria-live="polite" aria-atomic="true">
+      <DeckTerminalSample {...plan} fallback="plan" />
+      <DeckTerminalSample {...review} fallback="review" />
+    </div>
+    {commands.map(sample => (
+      <template data-deck-example={sample.id}><DeckTerminalSample {...sample} /></template>
+    ))}
+  </div>
+  <div class="pixel-deck__hint">
+    <SvgAsset name="icons/pointer" />
+    <span>按键帽预览命令</span><span aria-hidden="true">·</span>
+    <button type="button" data-theme-pressed aria-label="橙色键切换昼夜" aria-pressed="false">橙色键切换昼夜</button>
+  </div>
+</section>
+<script>
+  import '../../scripts/pixel-deck';
+</script>

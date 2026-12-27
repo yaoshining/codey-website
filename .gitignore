@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.edgeone/
+test-results/
+playwright-report/
+playwright/.cache/
+/concepts/
+/codey-ui-review/
+/scratch/
+/scratch-*.png
+/scratch-*.webp
+.env
+.env.*
+.DS_Store

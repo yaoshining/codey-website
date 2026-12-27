@@ -1,0 +1,71 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import ExternalMark from '../components/ExternalMark.astro';
+import PrevNext from '../components/PrevNext.astro';
+import SvgAsset from '../components/SvgAsset.astro';
+import { LINKS, PI_VERSION, ROUTES, VERSION, withBase } from '../lib/site';
+import '../styles/pages.css';
+
+const description = '下载 0.1.0 正式版。安装无需管理员权限，也不会替换 Pi。';
+const bash = 'curl -fL --retry 3 ' + LINKS.releaseDownloads + '/install-release.sh -o install-codey.sh && bash install-codey.sh ' + VERSION;
+const powershell = 'Invoke-WebRequest ' + LINKS.releaseDownloads + '/Install-Codey.ps1 -OutFile Install-Codey.ps1\n.\\Install-Codey.ps1 ' + VERSION;
+---
+<SiteLayout title="安装 Codey" {description}>
+  <div class="guide guide--install site-container">
+    <header class="guide__intro">
+      <nav class="page-breadcrumb" aria-label="面包屑">
+        <a href={withBase(ROUTES.home)}>Codey</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">安装</span>
+      </nav>
+      <h1>安装 Codey</h1>
+      <p class="guide__lede">{description}</p>
+      <SvgAsset name="version-010" class="guide__art guide__art--version" width="184" height="56" />
+    </header>
+
+    <section class="install-platform" data-install-tabs>
+      <div class="install-tabs" role="tablist" aria-label="选择操作系统">
+        <button type="button" id="tab-unix" role="tab" aria-selected="true" aria-controls="install-unix">macOS / Linux</button>
+        <button type="button" id="tab-windows" role="tab" aria-selected="false" aria-controls="install-windows" tabindex="-1">Windows x64</button>
+      </div>
+      <div id="install-unix" class="install-panel" role="tabpanel" aria-labelledby="tab-unix" tabindex="0">
+        <p>先安装 curl。Node.js 需为 22.19 或更高版本，且架构与系统一致（arm64 或 x64）。</p>
+        <CodeBlock label="Bash" code={bash} />
+        <p class="page-note">脚本下载预构建包，校验 SHA-256 后检查安装。</p>
+      </div>
+      <div id="install-windows" class="install-panel" role="tabpanel" aria-labelledby="tab-windows" tabindex="0" hidden>
+        <p>使用原生 x64 Node.js 22.19 或更高版本。打开 PowerShell 运行命令，无需 WSL。</p>
+        <CodeBlock label="PowerShell" code={powershell} />
+        <p class="page-note">安装后重新打开 PowerShell，让 PATH 生效。</p>
+      </div>
+      <noscript><p class="page-note">切换至 Windows 安装说明需要 JavaScript。也可<a href={LINKS.release}>查看 GitHub 发布包</a>。</p></noscript>
+    </section>
+
+    <section class="guide__section">
+      <h2><span class="guide__step" aria-hidden="true">01</span>核对版本</h2>
+      <p>第一条命令显示 Codey 版本 {VERSION}，第二条显示内置的 Pi 版本 {PI_VERSION}。</p>
+      <CodeBlock label="Terminal" code={'codey --version\ncodey --pi-version'} />
+    </section>
+    <section class="guide__section guide__section--warm">
+      <h2><span class="guide__step" aria-hidden="true">02</span>进入你的项目</h2>
+      <p>在终端里打开要处理的项目文件夹，启动 Codey，再输入 /login 连接模型服务商。</p>
+      <CodeBlock label="Terminal" code="codey" />
+      <a class="page-text-link" href={withBase(ROUTES.start)}>跟着上手指南做一次只读规划 <span class="link-arrow" aria-hidden="true">→</span></a>
+    </section>
+    <section class="guide__section guide__section--ruled">
+      <h2>安装后找不到 codey？</h2>
+      <p>macOS 和 Linux：在当前终端运行下方命令。Windows：关闭并重新打开 PowerShell。</p>
+      <CodeBlock label="Bash" code={'export PATH="$HOME/.local/bin:$PATH"'} />
+    </section>
+    <section class="guide__section guide__section--version">
+      <h2>更新或回滚</h2>
+      <p>到发布页下载目标版本的安装脚本，运行时指定对应版本号。安装器会保留旧版本和配置。Pi 自带的 update 命令无法更新 Codey。</p>
+      <a class="page-text-link" href={LINKS.release} target="_blank" rel="noopener noreferrer">查看 GitHub 发布包 <ExternalMark /></a>
+    </section>
+    <PrevNext prev={{ label: '首页', href: ROUTES.home }} next={{ label: '快速上手', href: ROUTES.start }} />
+  </div>
+</SiteLayout>
+<script>
+  import '../scripts/install-tabs';
+</script>

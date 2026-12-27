@@ -1,0 +1,34 @@
+---
+import SvgAsset from '../SvgAsset.astro';
+import { ROUTES, withBase } from '../../lib/site';
+
+const features = [
+  { icon: 'home-model', title: '选择模型', command: '/model', href: ROUTES.providers, text: '用账户登录，或接入自己的模型网关。在当前会话里切换模型。' },
+  { icon: 'home-mcp', title: '连接外部工具', command: '/mcp', href: ROUTES.mcp, text: '添加 MCP 服务，按需登录、查看连接状态或重新连接。' },
+  { icon: 'home-sandbox', title: '限制工具权限', command: '--sandbox', href: ROUTES.sandbox, text: '普通会话默认不开沙箱。按平台选择工作区写入或离线快照。' },
+];
+---
+<section class="home-connect" aria-labelledby="home-connect-title">
+  <img class="home-connect__art" src={withBase('/assets/A-ascii.png')} width="2880" height="1800" alt="" loading="lazy" />
+  <div class="site-container home-connect__layout">
+    <header class="home-connect__heading">
+      <p class="home-kicker">02 <span aria-hidden="true">/</span> 连接与权限</p>
+      <h2 id="home-connect-title">用你的模型<br />和工具。</h2>
+    </header>
+    <ul class="home-connect__features" role="list">
+      {features.map(({ icon, title, command, href, text }) => (
+        <li>
+          <a href={withBase(href)}>
+            <SvgAsset name={`icons/${icon}`} class="home-connect__icon" />
+            <h3>{title}</h3>
+            <code>{command}</code>
+            <p>{text}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="home-arrow-link home-connect__link" href={withBase(ROUTES.docs)}>
+      打开使用手册 <span class="link-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

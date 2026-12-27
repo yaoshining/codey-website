@@ -1,0 +1,42 @@
+---
+import { ASSETS, FOOTER_LINKS, LINKS, ROUTES, VERSION, withBase } from '../lib/site';
+import ExternalMark from './ExternalMark.astro';
+import PixelHeart from './PixelHeart.astro';
+import SvgAsset from './SvgAsset.astro';
+---
+<footer class="site-footer">
+  <div class="site-container site-footer__inner">
+    <div class="site-footer__identity">
+      <a class="site-footer__brand" href={withBase(ROUTES.home)} aria-label="Codey 首页">
+        <img class="site-footer__mark" src={withBase(ASSETS.mark)} alt="" width="38" height="38" />
+        <SvgAsset name="wordmark-pixel" class="site-footer__wordmark" width="99" height="29" />
+      </a>
+      <a class="site-footer__support" href={withBase(ASSETS.wechat)} data-support-open>
+        <PixelHeart />赞助项目
+      </a>
+      <span class="site-footer__version">{VERSION}</span>
+    </div>
+
+    <nav class="site-footer__links" aria-label="页脚导航">
+      {FOOTER_LINKS.map(({ title, links }) => (
+        <div class="site-footer__column">
+          <p class="site-footer__column-title">{title}</p>
+          <ul>
+            {links.map(({ label, href, external }) => (
+              <li>
+                <a href={withBase(href)} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+                  {label}{external && <ExternalMark />}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+
+    <div class="site-footer__meta">
+      <a href={LINKS.pi} target="_blank" rel="noopener noreferrer">基于 Pi 构建 <ExternalMark /></a>
+      <span class="site-footer__platforms">macOS / Linux / Windows</span>
+    </div>
+  </div>
+</footer>

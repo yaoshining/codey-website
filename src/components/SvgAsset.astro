@@ -1,0 +1,10 @@
+---
+import { getSvg, type SvgOptions } from '../lib/svg';
+
+interface Props extends SvgOptions {
+  name: string;
+}
+
+const { name, ...options } = Astro.props;
+---
+<Fragment set:html={getSvg(name, { 'aria-hidden': true, ...options })} />

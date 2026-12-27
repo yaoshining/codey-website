@@ -1,0 +1,61 @@
+---
+import { ASSETS, LINKS, WECHAT_DOWNLOAD_NAME, withBase } from '../lib/site';
+import ExternalMark from './ExternalMark.astro';
+import PixelHeart from './PixelHeart.astro';
+import SvgAsset from './SvgAsset.astro';
+
+const qr = withBase(ASSETS.wechat);
+const channels = [
+  { label: '爱发电', href: LINKS.afdian, image: '/brand/afdian.png', width: 152, height: 152 },
+  { label: 'Ko-fi', href: LINKS.kofi, image: '/brand/kofi.png', width: 161, height: 130 },
+];
+---
+<dialog class="support-dialog" id="support-dialog" aria-labelledby="support-title" aria-describedby="support-description">
+  <div class="support-dialog__panel">
+    <button class="support-dialog__close" type="button" aria-label="关闭赞赏弹窗" data-support-close>
+      <SvgAsset name="icons/close" width="20" height="20" />
+    </button>
+    <header class="support-dialog__heading">
+      <PixelHeart />
+      <div>
+        <h2 id="support-title">支持 Codey</h2>
+        <p id="support-description">谢谢你支持这个开源项目。</p>
+      </div>
+    </header>
+
+    <div class="support-dialog__channels">
+      <figure class="support-dialog__wechat">
+        <img class="support-dialog__qr" src={qr} alt="Codey 微信赞赏二维码" width="512" height="512" loading="lazy" />
+        <figcaption class="support-dialog__qr-caption">
+          <span>
+            <SvgAsset name="icons/wechat" class="support-dialog__wechat-icon" width="20" height="20" />
+            <span class="support-dialog__scan-desktop">微信扫码赞赏</span>
+            <span class="support-dialog__scan-mobile">微信扫码或长按识别</span>
+          </span>
+          <a href={qr} download={WECHAT_DOWNLOAD_NAME}>
+            <SvgAsset name="icons/download" width="17" height="17" />
+            保存原图
+          </a>
+        </figcaption>
+      </figure>
+
+      <div class="support-dialog__other">
+        {channels.map(({ label, href, image, width, height }) => (
+          <a class="support-dialog__channel" href={href} target="_blank" rel="noopener noreferrer">
+            <img src={withBase(image)} width={width} height={height} alt="" loading="lazy" />
+            <span class="support-dialog__channel-label">
+              <strong>{label}</strong>
+              <span class="support-dialog__url" aria-hidden="true">{href.replace(/^https:\/\//, '')}</span>
+            </span>
+            <ExternalMark />
+          </a>
+        ))}
+        <a class="support-dialog__star" href={LINKS.github} target="_blank" rel="noopener noreferrer">
+          <SvgAsset name="icons/github" width="20" height="20" />
+          在 GitHub 上点个 Star
+          <ExternalMark />
+        </a>
+      </div>
+    </div>
+  </div>
+</dialog>

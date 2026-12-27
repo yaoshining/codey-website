@@ -1,0 +1,26 @@
+---
+import SvgAsset from './SvgAsset.astro';
+
+interface Props {
+  label: string;
+  code: string;
+  copyable?: boolean;
+  dense?: boolean;
+}
+
+const { label, code, copyable = true, dense = false } = Astro.props;
+---
+<div class:list={['code-block', { 'code-block--dense': dense }]} data-code-block>
+  <div class="code-block__bar">
+    <span class="code-block__title">{label}</span>
+    {copyable && (
+      <button class="code-block__copy" type="button" data-copy-code hidden>
+        <SvgAsset name="icons/copy" width="17" height="17" />
+        <span class="sr-only" data-copy-label>复制</span>
+        <span class="code-block__copied" aria-hidden="true">已复制</span>
+      </button>
+    )}
+  </div>
+  <pre><code data-code-source data-code-original={copyable ? JSON.stringify(code) : undefined}>{code}</code></pre>
+  {copyable && <span class="sr-only" data-copy-status aria-live="polite" aria-atomic="true"></span>}
+</div>

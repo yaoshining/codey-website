@@ -1,0 +1,177 @@
+/* Codey OpenPencil 变量集；light-dark() 由根节点 color-scheme 驱动。 */
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#F5F5F0, #08121C);
+  --ink: light-dark(#14181B, #F4F5F2);
+  --sub: light-dark(#424A50, #CFD6DC);
+  --low: light-dark(#5D656A, #A8B4C0);
+  --warm: #FFB865;
+  --panel: light-dark(#E9EAE5, #111F2D);
+  --link: light-dark(#9E4007, #FFB865);
+  --action: light-dark(#14181B, #FFB865);
+  --on-action: light-dark(#FAFAF8, #101820);
+  --term: light-dark(#141A23, #101B27);
+  --bar: light-dark(#222A34, #203041);
+  --selected: light-dark(#FFE2C4, #4D311F);
+  --rule: light-dark(#D4D7D3, #283849);
+  --inverse: light-dark(#111A24, #101E2D);
+  --sky: light-dark(#ADDDF1, #0D233A);
+  --focus: light-dark(#13475E, #8DCCEE);
+  --focus-on-dark: #8DCCEE;
+
+  --hero-paper: light-dark(#EFEFEB, #08121C);
+  --mark-bg: #151B24;
+  --mark-stroke: #465266;
+  --mark-ink: #F2F5F8;
+  --terminal-text: #E8EEF4;
+  --terminal-status: #91C4FC;
+  --terminal-title: #C6CED5;
+  --terminal-dot-red: #FF7465;
+  --terminal-dot-yellow: #FFC053;
+  --terminal-dot-green: #74D290;
+  --code-text: #E9EEF3;
+  --code-title: #CEDAE3;
+  --code-copy: #C6CFDC;
+  --callout-rule: #EE933F;
+  --deck-hint: #FF851C;
+  --deck-hover: rgb(255 184 101 / 12%);
+  --deck-lcd-hover: rgb(255 255 255 / 8%);
+  --deck-press: rgb(108 54 6 / 27%);
+  --release-indicator: #FA871E;
+  --notfound-cursor: #FF962C;
+
+  --diff-bg: #131B25;
+  --diff-bar: #202C39;
+  --diff-title: #D5DBE1;
+  --diff-line: #92A4B5;
+  --diff-text: #E8EEF4;
+  --diff-del-bg: #412930;
+  --diff-del-text: #FFACAB;
+  --diff-add-bg: #123A34;
+  --diff-add-text: #92E9B2;
+  --diff-branch: #91C4FC;
+  --ascii-bg: #0B0E12;
+  --ascii-ink: #F1F3F6;
+  --ascii-title: #E8EEF4;
+  --ascii-text: #C5D0DA;
+  --ascii-rule: #39434D;
+
+  --nav-rule: light-dark(#C2C6C2, #3C4853);
+  --switch-track: light-dark(#DEDFD9, #25323F);
+  --switch-border: light-dark(#CBCEC8, #41505C);
+  --switch-thumb: light-dark(#FFFEFA, #FFB865);
+  --switch-sun: light-dark(#AE4709, #B7C4D1);
+  --switch-moon: light-dark(#505A61, #192330);
+  --switch-shadow: 0 1px 3px rgb(12 25 37 / 14.9%);
+
+  --support-channel: light-dark(#E9EAE4, #182836);
+  --support-wechat: light-dark(#00723C, #77E9A6);
+  --support-qr: #FFFFFF;
+  --heart-stroke: light-dark(#B33E09, #FFB263);
+  --heart-fill: light-dark(#FF8127, #FF872B);
+  --heart-glint: #FFF4D2;
+  --heart-shade: #E76615;
+  --support-shadow: 0 20px 64px rgb(7 19 30 / 20%), 0 2px 8px rgb(0 0 0 / 7.1%);
+
+  --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-ui: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: Menlo, Consolas, "Liberation Mono", "PingFang SC", "Microsoft YaHei", monospace;
+
+  --nav-type: 18px/27px;
+  --hero-line-type: 32px/47px;
+  --hero-sub-type: 21px/31px;
+  --workflow-heading-type: 56px/76px;
+  --connections-heading-type: 54px/72px;
+  --start-heading-type: 50px/72px;
+  --support-heading-type: 50px/70px;
+  --guide-heading-type: 58px/78px;
+  --docs-index-heading-type: 56px/76px;
+  --docs-article-heading-type: 50px/68px;
+  --releases-heading-type: 62px/84px;
+  --notfound-heading-type: 53px/73px;
+  --heading-2-type: 29px/42px;
+  --body-type: 18px/31px;
+  --small-type: 16px/27px;
+  --docs-lede-type: 21px/35px;
+  --docs-index-lede-type: 21px/35px;
+  --code-type: 16px/27px;
+  --code-bar-type: 13px/19px;
+
+  --layout-max: 1440px;
+  --deck-max: 1920px;
+  --container-width: 1276px;
+  --gutter: clamp(24px, 5.6944vw, 82px);
+  --guide-width: 912px;
+  --releases-width: 1136px;
+  --docs-aside-width: 226px;
+  --docs-index-gap: 85px;
+  --docs-index-width: 965px;
+  --docs-article-gap: 74px;
+  --docs-article-width: 700px;
+  --docs-toc-width: 202px;
+  --header-height: 106px;
+  --header-home-height: 126px;
+  --footer-height: 228px;
+
+  --radius-action: 90px;
+  --radius-wechat: 40px;
+  --radius-selected: 5px;
+  --radius-code: 11px;
+  --radius-terminal: 14px;
+  --radius-diff: 14px;
+  --radius-lcd-start: 13px;
+  --radius-lcd-docs: 10px;
+  --radius-lcd-notfound: 11px;
+  --radius-support: 24px;
+  --radius-channel: 14px;
+  --radius-qr: 13px;
+
+  --motion-hotspot: 100ms;
+  --motion-link: 180ms;
+  --motion-arrow: 200ms;
+  --motion-theme: 240ms;
+}
+
+/* The backdrop is a top-layer pseudo-element; set its own scheme. */
+.support-dialog::backdrop {
+  color-scheme: light dark;
+  --support-backdrop: light-dark(rgb(15 25 37 / 54%), rgb(3 9 18 / 72%));
+}
+html[data-theme="light"], html[data-theme="light"] .support-dialog::backdrop { color-scheme: light; }
+html[data-theme="dark"], html[data-theme="dark"] .support-dialog::backdrop { color-scheme: dark; }
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) { color-scheme: dark; }
+}
+
+@media (max-width: 680px) {
+  :root {
+    --gutter: 24px;
+    --nav-type: 14px/21px;
+    --hero-line-type: 21px/32px;
+    --workflow-heading-type: 34px/46px;
+    --connections-heading-type: 33px/47px;
+    --start-heading-type: 34px/47px;
+    --support-heading-type: 34px/48px;
+    --guide-heading-type: 36px/49px;
+    --docs-index-heading-type: 37px/50px;
+    --docs-article-heading-type: 35px/47px;
+    --releases-heading-type: 39px/53px;
+    --notfound-heading-type: 34px/48px;
+    --heading-2-type: 23px/34px;
+    --body-type: 16px/27px;
+    --small-type: 14px/23px;
+    --docs-lede-type: 18px/30px;
+    --docs-index-lede-type: 17px/28px;
+    --code-type: 13px/22px;
+    --code-bar-type: 12px/19px;
+    --header-height: 66px;
+    --header-home-height: 66px;
+    --footer-height: 292px;
+    --radius-terminal: 12px;
+    --radius-lcd-start: 8px;
+    --radius-support: 21px;
+    --radius-channel: 12px;
+  }
+}
