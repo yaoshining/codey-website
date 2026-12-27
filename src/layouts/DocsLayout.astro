@@ -8,13 +8,15 @@ import '../styles/docs.css';
 interface Props {
   title: string;
   description: string;
+  shareTitle?: string;
+  shareDescription?: string;
   current: string;
   index?: boolean;
 }
 
-const { title, description, current, index = false } = Astro.props;
+const { current, index = false, ...metadata } = Astro.props;
 ---
-<SiteLayout {title} {description} activeNav="docs">
+<SiteLayout {...metadata} activeNav="docs">
   <div class:list={['docs-layout', 'site-container', index ? 'docs-layout--index' : 'docs-layout--article']}>
     <aside class="docs-sidebar">
       <nav aria-label="手册目录">

@@ -25,6 +25,7 @@ export interface DocArticle {
   intro: string;
   icon: string;
   summary: string;
+  shareDescription: string;
   source: string;
   sections: [DocSection, DocSection, DocSection, DocSection];
 }
@@ -48,6 +49,7 @@ export const DOCS: readonly DocArticle[] = [
     intro: "先分清命令输入在哪里：在系统终端运行 codey，在 Codey 对话中输入以斜杠开头的命令。",
     icon: "term",
     summary: "启动、退出，或继续上次的对话。",
+    shareDescription: "查找 Codey 常用命令，了解如何启动、退出，以及恢复上次保存的对话。",
     source: source("Install.md"),
     sections: [
       section("launch", "从当前目录启动", [
@@ -85,6 +87,7 @@ export const DOCS: readonly DocArticle[] = [
     intro: "同一个项目可以有自己的提示词、技能和工具。第一次加载前，先检查项目里提供了什么。",
     icon: "pages",
     summary: "了解配置放在哪里，决定是否信任项目。",
+    shareDescription: "查找用户和项目配置，了解如何信任项目，以及何时读取已有的 Pi 配置。",
     source: source("README.md"),
     sections: [
       section("user-directory", "用户目录", [
@@ -115,6 +118,7 @@ export const DOCS: readonly DocArticle[] = [
     intro: "有现成的服务商账户，可以直接登录。团队使用自己的网关时，用 /provider 配置连接。",
     icon: "modules",
     summary: "登录账户、接入自定义网关和切换模型。",
+    shareDescription: "登录模型服务商、接入自定义网关，或在当前会话里切换模型。",
     source: source("Providers.md"),
     sections: [
       section("sign-in", "登录服务商", [
@@ -153,6 +157,7 @@ export const DOCS: readonly DocArticle[] = [
     intro: "在普通终端会话里输入 /mcp，查看工具服务的连接状态。添加前确认服务来源和它会收到的数据。",
     icon: "socket",
     summary: "连接工具服务，检查 OAuth 与证书。",
+    shareDescription: "添加和重连 MCP 服务，处理 OAuth 登录与证书，并查找配置文件。",
     source: source("MCP.md"),
     sections: [
       section("direct-server", "添加直连服务", [
@@ -188,6 +193,7 @@ export const DOCS: readonly DocArticle[] = [
     intro: "先在运行服务的机器上安装 Codey，在普通终端完成登录。再根据客户端选择连接方式。",
     icon: "socket",
     summary: "区分原生提供方、兼容入口和本地 ACP。",
+    shareDescription: "在 Y3 或 T3 中连接 Codey，选对原生提供方、Pi 兼容入口或本地 ACP。",
     source: source("Workflow.md"),
     sections: [
       section("y3-provider", "Y3 原生提供方", [
@@ -217,6 +223,7 @@ export const DOCS: readonly DocArticle[] = [
     intro: "Plan 模式让你先讨论改法。进入只读状态后，即使在对话中说「开始实现」，Codey 也会继续规划。",
     icon: "pages",
     summary: "先只读探索，再明确交给 Codey 执行。",
+    shareDescription: "先只读探索项目、确认方案，再切换到执行模式并发出明确指令。",
     source: source("Workflow.md"),
     sections: [
       section("read-only", "进入只读模式", [
@@ -248,6 +255,7 @@ export const DOCS: readonly DocArticle[] = [
     intro: "手上还有没交完的改动，又要修另一个问题？从已提交的状态创建一个独立目录，不用先把当前文件收起来。",
     icon: "branch",
     summary: "带着对话去新分支，原目录保持不变。",
+    shareDescription: "在独立的 Git 工作树继续对话，保留原目录的未提交改动。",
     source: source("Workflow.md"),
     sections: [
       section("create-in-chat", "从对话创建", [
@@ -281,6 +289,7 @@ export const DOCS: readonly DocArticle[] = [
     intro: "把你选择的差异交给当前模型检查。Codey 会在对话里按优先级列出问题和相关代码位置。",
     icon: "check",
     summary: "检查本地改动、分支或指定提交。",
+    shareDescription: "用 Codey 审查本地改动、分支或单次提交，按优先级核对发现的问题。",
     source: source("Workflow.md"),
     sections: [
       section("review-scope", "选择审查范围", [
@@ -314,6 +323,7 @@ export const DOCS: readonly DocArticle[] = [
     intro: "普通会话默认不开沙箱。需要限制工具的文件与网络访问时，先确认系统和任务类型，再选择启动入口。",
     icon: "shield",
     summary: "比较 macOS 工作区隔离和 Linux 离线快照。",
+    shareDescription: "按平台选择 macOS 工作区隔离或 Linux 离线快照，了解文件和网络权限。",
     source: source("Sandbox.md"),
     sections: [
       section("macos-workspace-write", "macOS 工作区写入", [

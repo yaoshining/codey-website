@@ -13,7 +13,8 @@ const platforms = [
   { term: 'Windows', desc: '原生 x64，无需 WSL。', mono: true },
 ];
 ---
-<SiteLayout title="更新日志" {description} activeNav="releases">
+<SiteLayout title="更新日志" {description} activeNav="releases"
+  shareTitle="Codey 更新日志" shareDescription={`查看 ${VERSION} 发布说明、安装要求和下载入口，了解只读规划、工作树和代码审查。`}>
   <div class="releases site-container">
     <header class="releases__intro">
       <nav class="page-breadcrumb" aria-label="面包屑">

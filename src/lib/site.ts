@@ -34,6 +34,15 @@ export const LINKS = {
 export const ASSETS = { mark: '/assets/codey-mark.svg', wechat: '/support/wechat.png' } as const;
 export const WECHAT_DOWNLOAD_NAME = 'Codey-WeChat.png';
 
+export const SHARE_ASSETS = {
+  wechat: '/share-wechat.jpg',
+  og: '/og-image.jpg',
+  ogWidth: 1200,
+  ogHeight: 630,
+  ogType: 'image/jpeg',
+} as const;
+const wechatSignUrl = import.meta.env.PUBLIC_WECHAT_SIGN_URL?.trim() || 'https://wx-api.softeehub.com/v1/jssdk/signature';
+
 export const NAV = [
   { id: 'docs', label: '使用手册', href: ROUTES.docs },
   { id: 'releases', label: '更新日志', href: ROUTES.releases },
@@ -65,7 +74,7 @@ export const FOOTER_LINKS: readonly FooterColumn[] = [
 ];
 
 export const DEFAULT_TITLE = `Codey ${VERSION} · 基于 Pi 的终端编程 Agent`;
-export const DEFAULT_DESCRIPTION = 'Codey 是基于 Pi 的开源终端编程助手。先看计划，再改代码。模型和工具由你选。';
+export const DEFAULT_DESCRIPTION = '先看计划，再改代码。开源终端编程助手，支持只读规划、Git 工作树、代码审查和自定义模型网关。';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
@@ -78,32 +87,50 @@ export function withBase(path: string): string {
 interface PageMetadata {
   title?: string;
   description?: string;
+  shareTitle?: string;
+  shareDescription?: string;
+  ogImageAlt?: string;
   site?: URL;
   /** Astro.url.pathname，已含部署前缀。 */
   pathname: string;
   noIndex?: boolean;
 }
 
-export function getPageMetadata({ title, description, site, pathname, noIndex }: PageMetadata) {
+export function getPageMetadata({ title, description, shareTitle, shareDescription, ogImageAlt, site, pathname, noIndex }: PageMetadata) {
   const pageTitle = !title
     ? DEFAULT_TITLE
     : title === DEFAULT_TITLE || title.endsWith(' · Codey')
       ? title
       : `${title} · Codey`;
   const pageDescription = description ?? DEFAULT_DESCRIPTION;
-  const canonical = site && !noIndex ? new URL(pathname, site).href : undefined;
+  const publicSite = !noIndex ? site : undefined;
+  const canonical = publicSite && new URL(pathname, publicSite).href;
+  const socialTitle = shareTitle ?? pageTitle;
+  const socialDescription = shareDescription ?? pageDescription;
   return {
     title: pageTitle,
     description: pageDescription,
     canonical,
     robots: noIndex || !site ? 'noindex, nofollow' : undefined,
     og: {
-      title: pageTitle,
-      description: pageDescription,
+      title: socialTitle,
+      description: socialDescription,
       url: canonical,
       siteName: 'Codey',
       locale: 'zh_CN',
       type: 'website',
+      image: publicSite && new URL(withBase(SHARE_ASSETS.og), publicSite).href,
+      imageWidth: publicSite && SHARE_ASSETS.ogWidth,
+      imageHeight: publicSite && SHARE_ASSETS.ogHeight,
+      imageType: publicSite && SHARE_ASSETS.ogType,
+      imageAlt: publicSite && (ogImageAlt ?? 'Codey 终端编程助手分享封面'),
     },
+    wechat: publicSite && canonical ? {
+      link: canonical,
+      image: new URL(withBase(SHARE_ASSETS.wechat), publicSite).href,
+      title: socialTitle,
+      desc: socialDescription,
+      signUrl: wechatSignUrl,
+    } : undefined,
   };
 }

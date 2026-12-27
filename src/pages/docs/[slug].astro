@@ -26,7 +26,7 @@ const prev = prevArticle ? { label: prevArticle.title, href: ROUTES[prevArticle.
 const next = nextArticle ? { label: nextArticle.title, href: ROUTES[nextArticle.slug] }
   : { label: '更新日志', href: ROUTES.releases };
 ---
-<DocsLayout title={article.title} description={article.intro} current={article.slug}>
+<DocsLayout title={article.title} description={article.intro} current={article.slug} shareDescription={article.shareDescription}>
   <header slot="intro" class="docs-article__intro">
     <nav class="page-breadcrumb" aria-label="面包屑">
       <a href={withBase(ROUTES.docs)}>使用手册</a>

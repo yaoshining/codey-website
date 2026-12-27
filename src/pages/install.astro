@@ -11,7 +11,7 @@ const description = '下载 0.1.0 正式版。安装无需管理员权限，也�
 const bash = 'curl -fL --retry 3 ' + LINKS.releaseDownloads + '/install-release.sh -o install-codey.sh && bash install-codey.sh ' + VERSION;
 const powershell = 'Invoke-WebRequest ' + LINKS.releaseDownloads + '/Install-Codey.ps1 -OutFile Install-Codey.ps1\n.\\Install-Codey.ps1 ' + VERSION;
 ---
-<SiteLayout title="安装 Codey" {description}>
+<SiteLayout title="安装 Codey" {description} shareTitle="安装 Codey" shareDescription="按 macOS、Linux 或 Windows 选择安装命令，无需管理员权限，不替换 Pi。">
   <div class="guide guide--install site-container">
     <header class="guide__intro">
       <nav class="page-breadcrumb" aria-label="面包屑">

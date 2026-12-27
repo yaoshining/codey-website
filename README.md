@@ -19,4 +19,29 @@ pnpm build     # 生成 dist/ 静态文件
 
 关联仓库的 `main` 分支，使用仓库根目录和 Node.js 24。`edgeone.json` 已声明安装命令 `pnpm install --frozen-lockfile`、构建命令 `pnpm build` 和输出目录 `dist`。
 
-在生产构建环境中将 `SITE_URL` 设为正式站点的完整 HTTPS 地址（例如 `https://example.com`）。它用于生成 canonical URL，并允许搜索引擎抓取；未设置时站点默认禁止索引和抓取。
+在生产构建环境中设置 `SITE_URL=https://codey.softeehub.com`。它用于生成 canonical URL 和分享图绝对地址，并允许搜索引擎抓取；预览环境留空，默认禁止索引和抓取。
+
+## 微信与社交分享
+
+首页、安装、快速上手、更新日志和手册页面各有独立的分享标题和简介。普通浏览器不会下载微信分享客户端或 SDK；预览构建与 404 不输出分享图片元数据或微信分享配置。
+
+| 配置 | 说明 |
+| --- | --- |
+| `SITE_URL` | 正式站点的完整 HTTPS 源地址。微信只在当前页面与 canonical URL 严格同源时启用自定义分享；带 `eo_token` 的访问不请求签名。 |
+| `PUBLIC_WECHAT_SIGN_URL` | 可选，公开的 HTTPS 签名端点。默认 `https://wx-api.softeehub.com/v1/jssdk/signature`，构建时去除首尾空白。不在站点配置中保存公众号密钥。 |
+| `public/share-wechat.jpg` | 微信好友和朋友圈共用方图，320 × 320 JPEG。 |
+| `public/og-image.jpg` | Open Graph 和 Twitter 共用横图，1200 × 630 JPEG。 |
+
+客户端通过不带凭据、不跟随重定向的 JSON POST 请求签名，只发送当前页面的 `url`（去掉锚点，保留查询串的顺序和编码）。服务应返回 `appId`、正整数秒 `timestamp`、32 位十六进制 `nonceStr` 和 40 位十六进制 `signature`。微信 JS-SDK 1.6.0 配置通过后，好友卡片使用标题、简介、方图和规范链接；朋友圈使用标题、方图和规范链接。规范链接不转发查询串或锚点。签名或 SDK 不可用时保留微信原生分享。
+
+上线前：
+
+1. 在签名服务的签名 URL / Origin 白名单中允许 `https://codey.softeehub.com`，并确认 CORS 允许该 Origin 的 JSON POST 预检（`OPTIONS`、`POST` 和 `Content-Type`）。
+2. 在签名所用公众号的微信公众平台配置「JS 接口安全域名」`codey.softeehub.com`，按平台要求完成域名校验。更换域名时同时更新 `SITE_URL`、签名服务白名单和公众号安全域名，再重新构建。
+3. 确认两张 JPEG 均可通过公网 HTTPS 直接访问；用微信真机通过右上角菜单验证「分享给朋友」和「分享到朋友圈」，检查标题、方图和规范链接。
+
+`pnpm test:e2e` 默认验证无 `SITE_URL` 的预览构建；正式微信分享流程使用本地构建与模拟签名服务和 SDK，不调用真实公网服务：
+
+```sh
+SITE_URL=https://codey.softeehub.com pnpm test:e2e tests/wechat.spec.ts
+```
