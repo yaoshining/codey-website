@@ -1,8 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import manifestJson from '../../public/version.json';
 
 // Read the same checked-in manifest that Astro copies unchanged to /version.json.
-const manifest = JSON.parse(readFileSync(resolve(process.cwd(), 'public/version.json'), 'utf8')) as Record<string, unknown>;
+const manifest: Record<string, unknown> = manifestJson;
 const stable = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 if (typeof manifest.version !== 'string' || !stable.test(manifest.version) ||
     typeof manifest.piVersion !== 'string' || !stable.test(manifest.piVersion) ||
