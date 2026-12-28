@@ -1,6 +1,6 @@
 # Codey 官网
 
-[Codey](https://github.com/yaoshining/codey) 0.1.0 的官方网站，使用 Astro 静态构建，包含安装指南、使用手册和更新日志。
+[Codey](https://github.com/yaoshining/codey) 的官方网站，使用 Astro 静态构建，包含安装指南、使用手册和更新日志。
 
 ## 本地开发
 
@@ -20,6 +20,12 @@ pnpm build     # 生成 dist/ 静态文件
 关联仓库的 `main` 分支，使用仓库根目录和 Node.js 24。`edgeone.json` 已声明安装命令 `pnpm install --frozen-lockfile`、构建命令 `pnpm build` 和输出目录 `dist`。
 
 在生产构建环境中设置 `SITE_URL=https://codey.softeehub.com`。它用于生成 canonical URL 和分享图绝对地址，并允许搜索引擎抓取；预览环境留空，默认禁止索引和抓取。
+
+## 正式版本自动同步
+
+`public/version.json` 是官网显示与安装命令的唯一正式版本来源，构建后原样提供于 `/version.json`。字段为 `version`、`piVersion`、`tag` 和 `publishedAt`。Codey 的发布 CI 在正式 Release 完整发布后更新此文件。不要手工改写成未发布的版本；版本链接和安装命令始终绑定相同 tag。已有使用手册的来源链接保留原始编写时的版本，发布详情以 GitHub Release 为准。
+
+EdgeOne 对 main 启用自动部署，收到推送就重新构建；无需额外 Webhook。若关闭自动部署，可使用该项目 production 分支的部署 Hook。仅版本清单配置 `Cache-Control: no-store, max-age=0`，其他静态资源保持原缓存策略。
 
 ## 微信与社交分享
 

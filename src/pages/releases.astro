@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import ExternalMark from '../components/ExternalMark.astro';
 import RefTable from '../components/RefTable.astro';
 import SvgAsset from '../components/SvgAsset.astro';
+import VersionArt from '../components/VersionArt.astro';
 import { LINKS, PI_VERSION, ROUTES, VERSION, withBase } from '../lib/site';
 import '../styles/pages.css';
 
@@ -29,9 +30,9 @@ const platforms = [
     <article class="release">
       <header class="release__version">
         <h2 class="sr-only">Codey {VERSION}</h2>
-        <SvgAsset name="version-010" class="release__art" width="253" height="77" />
-        <p class="release__status"><span class="release__status-dot" aria-hidden="true"></span>首次正式发布 <span class="release__pi">Pi {PI_VERSION}</span></p>
-        <a class="page-text-link" href={LINKS.release} target="_blank" rel="noopener noreferrer">GitHub 发布包 <ExternalMark /></a>
+        <VersionArt class="release__art" width={253} height={77} />
+        <p class="release__status"><span class="release__status-dot" aria-hidden="true"></span>最新正式发布 <span class="release__pi">Pi {PI_VERSION}</span></p>
+        <a class="page-text-link" href={LINKS.release} target="_blank" rel="noopener noreferrer">GitHub 本版发布说明与安装包 <ExternalMark /></a>
       </header>
       <div class="release__details">
         <section>

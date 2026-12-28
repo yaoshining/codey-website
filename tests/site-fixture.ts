@@ -1,4 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+export const release = JSON.parse(readFileSync(new URL('../public/version.json', import.meta.url), 'utf8')) as { version: string; piVersion: string; tag: string; publishedAt: string };
 
 // Acceptance expectations are independent of Astro's route/content data.
 export const manual = [
@@ -15,7 +18,7 @@ export const manual = [
 
 export const notFound = { path: '/404/', heading: '找不到这个页面。', title: '未找到页面 · 404 · Codey' };
 export const routes = [
-  { path: '/', heading: 'Codey', title: 'Codey 0.1.0 · 基于 Pi 的终端编程 Agent' },
+  { path: '/', heading: 'Codey', title: `Codey ${release.version} · 基于 Pi 的终端编程 Agent` },
   ...[
     ['/install/', '安装 Codey'], ['/start/', '第一次使用 Codey'], ['/docs/', '使用手册'],
     ...manual.map(([slug, heading]) => [`/docs/${slug}/`, heading]),

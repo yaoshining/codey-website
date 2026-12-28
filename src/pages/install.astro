@@ -3,11 +3,11 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 import ExternalMark from '../components/ExternalMark.astro';
 import PrevNext from '../components/PrevNext.astro';
-import SvgAsset from '../components/SvgAsset.astro';
+import VersionArt from '../components/VersionArt.astro';
 import { LINKS, PI_VERSION, ROUTES, VERSION, withBase } from '../lib/site';
 import '../styles/pages.css';
 
-const description = '下载 0.1.0 正式版。安装无需管理员权限，也不会替换 Pi。';
+const description = `下载 ${VERSION} 正式版。安装无需管理员权限，也不会替换 Pi。`;
 const bash = 'curl -fL --retry 3 ' + LINKS.releaseDownloads + '/install-release.sh -o install-codey.sh && bash install-codey.sh ' + VERSION;
 const powershell = 'Invoke-WebRequest ' + LINKS.releaseDownloads + '/Install-Codey.ps1 -OutFile Install-Codey.ps1\n.\\Install-Codey.ps1 ' + VERSION;
 ---
@@ -21,7 +21,7 @@ const powershell = 'Invoke-WebRequest ' + LINKS.releaseDownloads + '/Install-Cod
       </nav>
       <h1>安装 Codey</h1>
       <p class="guide__lede">{description}</p>
-      <SvgAsset name="version-010" class="guide__art guide__art--version" width="184" height="56" />
+      <VersionArt class="guide__art guide__art--version" width={184} height={56} />
     </header>
 
     <section class="install-platform" data-install-tabs>

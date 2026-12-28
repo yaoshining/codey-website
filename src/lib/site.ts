@@ -1,5 +1,18 @@
-export const VERSION = '0.1.0';
-export const PI_VERSION = '1.11.0';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+// Read the same checked-in manifest that Astro copies unchanged to /version.json.
+const manifest = JSON.parse(readFileSync(resolve(process.cwd(), 'public/version.json'), 'utf8')) as Record<string, unknown>;
+const stable = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+if (typeof manifest.version !== 'string' || !stable.test(manifest.version) ||
+    typeof manifest.piVersion !== 'string' || !stable.test(manifest.piVersion) ||
+    manifest.tag !== `codey-v${manifest.version}` ||
+    typeof manifest.publishedAt !== 'string' || !Number.isFinite(Date.parse(manifest.publishedAt))) {
+  throw new Error('Invalid public/version.json: expected a published stable Codey release.');
+}
+export const VERSION = manifest.version;
+export const PI_VERSION = manifest.piVersion;
+export const RELEASE_TAG = manifest.tag;
 
 export const ROUTES = {
   home: '/',
@@ -24,8 +37,8 @@ export const LINKS = {
   github,
   issues: `${github}/issues`,
   releases: `${github}/releases`,
-  release: `${github}/releases/tag/codey-v${VERSION}`,
-  releaseDownloads: `${github}/releases/download/codey-v${VERSION}`,
+  release: `${github}/releases/tag/${RELEASE_TAG}`,
+  releaseDownloads: `${github}/releases/download/${RELEASE_TAG}`,
   pi: 'https://github.com/earendil-works/pi',
   afdian: 'https://ifdian.net/a/yaoshining',
   kofi: 'https://ko-fi.com/yaoshining',
