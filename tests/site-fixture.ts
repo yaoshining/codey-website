@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-export const release = JSON.parse(readFileSync(new URL('../public/version.json', import.meta.url), 'utf8')) as { version: string; piVersion: string; tag: string; publishedAt: string };
+export const release = JSON.parse(readFileSync(new URL('../public/version.json', import.meta.url), 'utf8')) as { version: string; piVersion: string; tag: string; publishedAt: string; changelog: { markdown: string; sha256: string; versions: string[] } };
 
 // Acceptance expectations are independent of Astro's route/content data.
 export const manual = [

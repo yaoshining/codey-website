@@ -4,7 +4,7 @@ import ExternalMark from '../components/ExternalMark.astro';
 import RefTable from '../components/RefTable.astro';
 import SvgAsset from '../components/SvgAsset.astro';
 import VersionArt from '../components/VersionArt.astro';
-import { LINKS, PI_VERSION, ROUTES, VERSION, withBase } from '../lib/site';
+import { LINKS, PI_VERSION, RELEASE_NOTES, ROUTES, VERSION, withBase } from '../lib/site';
 import '../styles/pages.css';
 
 const description = '这里记录每次正式发布带来的变化。';
@@ -15,7 +15,7 @@ const platforms = [
 ];
 ---
 <SiteLayout title="更新日志" {description} activeNav="releases"
-  shareTitle="Codey 更新日志" shareDescription={`查看 ${VERSION} 发布说明、安装要求和下载入口，了解只读规划、工作树和代码审查。`}>
+  shareTitle="Codey 更新日志" shareDescription={`查看 ${VERSION} 正式发布说明、历史版本、安装要求和下载入口。`}>
   <div class="releases site-container">
     <header class="releases__intro">
       <nav class="page-breadcrumb" aria-label="面包屑">
@@ -29,32 +29,21 @@ const platforms = [
 
     <article class="release">
       <header class="release__version">
-        <h2 class="sr-only">Codey {VERSION}</h2>
         <VersionArt class="release__art" width={253} height={77} />
         <p class="release__status"><span class="release__status-dot" aria-hidden="true"></span>最新正式发布 <span class="release__pi">Pi {PI_VERSION}</span></p>
         <a class="page-text-link" href={LINKS.release} target="_blank" rel="noopener noreferrer">GitHub 本版发布说明与安装包 <ExternalMark /></a>
       </header>
       <div class="release__details">
-        <section>
-          <h2>独立安装与配置</h2>
-          <p>Codey 有自己的命令行入口、模型服务商设置、会话和项目信任记录。安装后仍可照常使用 Pi。</p>
-          <p>项目配置优先读取 .codey/，这个目录不存在时才回退到 .pi/。两个目录不会自动合并。</p>
-        </section>
-        <section>
-          <h2>规划、执行与审查</h2>
-          <p>用 /plan 只读探索项目。需要你做决定时，Codey 可以在当前对话里提出结构化问题。执行过程中可以查看任务清单。</p>
-          <p>用 /worktree 在新分支继续对话，或用 /review 审查当前工作区、分支与单次提交。</p>
-        </section>
-        <section>
-          <h2>模型与工具</h2>
-          <p>通过 /provider 配置自定义网关和发现模型，用 /model 切换当前会话的模型。部分模型支持调整推理与速度档位。</p>
-          <p>在普通终端通过 /mcp 管理服务及 OAuth 授权。Y3 可以使用原生 Codey 提供方，T3 的 Pi 兼容入口为 codey-t3。</p>
-        </section>
-        <section>
-          <h2>平台与权限</h2>
-          <p>预构建包包含锁定的生产依赖和模型元数据。安装器会核对 SHA-256 并检查安装结果，不用拉取源码或运行 npm install。</p>
-          <p>macOS 的 Strict Bot ACP v3 支持分级权限，访问范围仍受获准的工作区和工具限制。更大的 Skill 文件上限为 128 KiB，需要<span class="release__keep-together">客户端配套支持。</span></p>
-        </section>
+        <div class="release__notes" data-changelog-sha256={RELEASE_NOTES.sha256} data-changelog-version={VERSION}>
+          <p class="release__source-note">来自对应 GitHub 正式发布标签的原始更新日志（英文）。</p>
+          {RELEASE_NOTES.entries.map((entry) => (
+            <section class="release__note" data-release-note={entry.version} aria-labelledby={`release-${entry.version}`}>
+              <h2 id={`release-${entry.version}`}>Codey {entry.version}</h2>
+              <a class="page-text-link" href={`${LINKS.releases}/tag/codey-v${entry.version}`} target="_blank" rel="noopener noreferrer">查看此版本说明 <ExternalMark /></a>
+              <div class="release__notes-body" lang="en"><Fragment set:html={entry.html} /></div>
+            </section>
+          ))}
+        </div>
         <section class="release__requirements">
           <h2>安装要求</h2>
           <p>所有平台都需要 Node.js 22.19 或更新版本。</p>
@@ -74,7 +63,3 @@ const platforms = [
     </article>
   </div>
 </SiteLayout>
-
-<style>
-  .release__keep-together { white-space: nowrap; }
-</style>

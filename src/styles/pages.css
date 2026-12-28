@@ -114,6 +114,15 @@
 .release__version > a { margin-block-start: 27px; font-size: 17px; line-height: 26px; }
 .release__details { min-inline-size: 0; display: grid; gap: 52px; }
 .release__details section { display: grid; gap: 16px; min-inline-size: 0; }
+.release__notes { display: grid; gap: 34px; min-inline-size: 0; overflow-wrap: anywhere; }
+.release__source-note { color: var(--low); font-size: 15px; }
+.release__notes .release__note + .release__note { border-block-start: 1px solid var(--rule); padding-block-start: 36px; }
+.release__notes-body { display: grid; gap: 14px; min-inline-size: 0; }
+.release__notes-body h3 { margin-block-start: 8px; }
+.release__notes-body ul, .release__notes-body ol { padding-inline-start: 24px; display: grid; gap: 12px; }
+.release__notes-body a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.release__notes-body pre, .release__notes-body table { max-inline-size: 100%; overflow-x: auto; }
+.release__notes-body img { max-inline-size: 100%; block-size: auto; }
 .release__details .release__requirements { gap: 24px; }
 .release__requirements .page-actions { margin-block-start: 9px; column-gap: 35px; }
 .release__details .action-button { min-block-size: 55px; inline-size: 228px; }
