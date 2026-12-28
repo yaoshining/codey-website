@@ -1,4 +1,5 @@
 import manifestJson from '../../public/version.json';
+import { parseReleaseNotes } from './release-notes';
 
 // Read the same checked-in manifest that Astro copies unchanged to /version.json.
 const manifest: Record<string, unknown> = manifestJson;
@@ -12,6 +13,7 @@ if (typeof manifest.version !== 'string' || !stable.test(manifest.version) ||
 export const VERSION = manifest.version;
 export const PI_VERSION = manifest.piVersion;
 export const RELEASE_TAG = manifest.tag;
+export const RELEASE_NOTES = parseReleaseNotes(manifest.changelog, VERSION);
 
 export const ROUTES = {
   home: '/',
