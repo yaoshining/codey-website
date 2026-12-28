@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { expectTheme, viewports } from './site-fixture';
+import { expectTheme, release, viewports } from './site-fixture';
 
 test('960px 工作流单列且可以完整阅读 Diff 首行', async ({ page }) => {
   await page.setViewportSize({ width: 960, height: 900 });
@@ -141,7 +141,7 @@ test('顶栏主题开关刷新、站内跳转均持久化并优先于系统', as
   await expectTheme(page, 'dark', true);
   await page.reload();
   await expectTheme(page, 'dark', true);
-  await page.getByRole('main').getByRole('link', { name: '安装 Codey 0.1.0', exact: true }).first().click();
+  await page.getByRole('main').getByRole('link', { name: `安装 Codey ${release.version}`, exact: true }).first().click();
   await expect(page).toHaveURL(/\/install\/$/);
   await expectTheme(page, 'dark', true);
   await page.getByRole('banner').getByRole('link', { name: '使用手册', exact: true }).click();

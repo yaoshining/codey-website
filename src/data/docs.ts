@@ -1,4 +1,4 @@
-import { LINKS, ROUTES } from '../lib/site';
+import { LINKS, ROUTES, VERSION, PI_VERSION } from '../lib/site';
 
 export const DOC_GROUPS = ['日常使用', '模型与工具', '工作流与隔离'] as const;
 type DocGroup = (typeof DOC_GROUPS)[number];
@@ -55,7 +55,7 @@ export const DOCS: readonly DocArticle[] = [
       section("launch", "从当前目录启动", [
         p("打开一个项目目录，启动交互会话。用 --help 查看本机版本支持的选项。"),
         block("Terminal", "codey\ncodey --help"),
-        p("要检查安装版本，分别运行 codey --version 和 codey --pi-version。Codey 0.1.0 内置 Pi 1.11.0。"),
+        p(`要检查安装版本，分别运行 codey --version 和 codey --pi-version。当前发布版本 Codey ${VERSION} 内置 Pi ${PI_VERSION}。`),
       ]),
       section("session-commands", "会话里常用的命令", [
         table([

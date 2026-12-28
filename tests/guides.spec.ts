@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
-import { expectTheme, manual } from './site-fixture';
+import { expectTheme, manual, release } from './site-fixture';
 
-const unixCommand = 'curl -fL --retry 3 https://github.com/yaoshining/codey/releases/download/codey-v0.1.0/install-release.sh -o install-codey.sh && bash install-codey.sh 0.1.0';
-const windowsCommand = 'Invoke-WebRequest https://github.com/yaoshining/codey/releases/download/codey-v0.1.0/Install-Codey.ps1 -OutFile Install-Codey.ps1\n.\\Install-Codey.ps1 0.1.0';
+const unixCommand = `curl -fL --retry 3 https://github.com/yaoshining/codey/releases/download/${release.tag}/install-release.sh -o install-codey.sh && bash install-codey.sh ${release.version}`;
+const windowsCommand = `Invoke-WebRequest https://github.com/yaoshining/codey/releases/download/${release.tag}/Install-Codey.ps1 -OutFile Install-Codey.ps1\n.\\Install-Codey.ps1 ${release.version}`;
 const platforms = [['macOS / Linux', unixCommand], ['Windows x64', windowsCommand]] as const;
 
 test('安装页签鼠标/方向键导航、面板 hidden 与换肤保留选择', async ({ page }) => {
@@ -220,3 +220,16 @@ for (const [index, [slug, , source, sections]] of manual.entries()) {
     await expectPager(page, prev ? `/docs/${prev[0]}/` : '/docs/', next ? `/docs/${next[0]}/` : '/releases/');
   });
 }
+
+test('正式版本清单、像素版本、安装说明与发布链接保持一致', async ({ page, request }) => {
+  const response = await request.get('/version.json');
+  expect(response.status()).toBe(200);
+  expect(await response.json()).toEqual(release);
+  for (const path of ['/install/', '/releases/']) {
+    await page.goto(path);
+    await expect(page.locator('main [data-codey-version]')).toHaveAttribute('data-codey-version', release.version);
+    await expect(page.getByRole('main')).toContainText(release.version);
+    await expect(page.getByRole('main')).toContainText(release.piVersion);
+    await expect(page.locator(`main a[href="https://github.com/yaoshining/codey/releases/tag/${release.tag}"]`).first()).toBeVisible();
+  }
+});
