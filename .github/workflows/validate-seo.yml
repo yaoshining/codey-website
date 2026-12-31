@@ -1,0 +1,37 @@
+name: Website SEO validation
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node --test scripts/sitemap.test.mjs
+      - run: pnpm check
+      - name: Validate production canonical sitemap
+        run: pnpm build
+        env:
+          SITE_URL: https://codey.softeehub.com
+      - name: Validate preview exclusion
+        run: |
+          pnpm build
+          test ! -e dist/sitemap.xml
+          grep -q 'name="robots" content="noindex, nofollow"' dist/index.html
+          grep -q 'Disallow: /' dist/robots.txt
+      - name: Validate prefixed preview despite SITE_URL
+        run: |
+          pnpm build
+          test ! -e dist/sitemap.xml
+          grep -q 'name="robots" content="noindex, nofollow"' dist/index.html
+        env:
+          SITE_URL: https://codey.softeehub.com
+          BASE_PATH: /preview/
