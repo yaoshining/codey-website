@@ -19,7 +19,7 @@ pnpm build     # 生成 dist/ 静态文件
 
 关联仓库的 `main` 分支，使用仓库根目录和 Node.js 24。`edgeone.json` 已声明安装命令 `pnpm install --frozen-lockfile`、构建命令 `pnpm build` 和输出目录 `dist`。
 
-在生产构建环境中设置 `SITE_URL=https://codey.softeehub.com`。它用于生成 canonical URL 和分享图绝对地址，并允许搜索引擎抓取；预览环境留空，默认禁止索引和抓取。
+在生产构建环境中设置 `SITE_URL=https://codey.softeehub.com`。它用于生成 canonical URL 和分享图绝对地址，并允许搜索引擎抓取；只在 EdgeOne Production 环境设置；Preview 留空，默认禁止索引和抓取。带 BASE_PATH 或 EdgeOne 预览前缀的构建即使误传 SITE_URL 也保持 noindex。正式构建从真实 canonical 页面生成 `/sitemap.xml` 并在 robots.txt 声明；404 和 noindex 页面不加入站点地图。
 
 ## 正式版本自动同步
 
